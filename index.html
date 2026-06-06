@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ahmad Abdul Sattar</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ===== ENTRY SCREEN ===== */
+#entry-screen{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    transition:opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#entry-screen.hidden{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+.entry-title{
+    font-size:2rem;
+    font-weight:800;
+    text-transform:uppercase;
+    background:linear-gradient(90deg,#ffd700,#ff4d6d,#00e5ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:10px;
+    text-align:center;
+    padding:0 20px;
+}
+
+.entry-sub{
+    color:#aaa;
+    font-size:1rem;
+    margin-bottom:40px;
+}
+
+.enter-btn{
+    background:linear-gradient(90deg,#ff4d6d,#ffd700);
+    color:#0f172a;
+    border:none;
+    padding:18px 50px;
+    font-size:1.2rem;
+    font-weight:800;
+    border-radius:50px;
+    cursor:pointer;
+    animation:pulse 1.5s infinite;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    box-shadow:0 0 30px rgba(255,77,109,0.5);
+}
+
+.enter-btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 50px rgba(255,215,0,0.6);
+}
+
+@keyframes pulse{
+    0%,100%{box-shadow:0 0 20px rgba(255,77,109,0.4);}
+    50%{box-shadow:0 0 50px rgba(255,215,0,0.7);}
+}
+
+.music-icon{
+    font-size:4rem;
+    margin-bottom:20px;
+    animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+    from{transform:translateY(0);}
+    to{transform:translateY(-15px);}
+}
+
+/* ===== MUSIC PLAYER BAR ===== */
+#music-bar{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:50px;
+    padding:10px 20px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    z-index:1000;
+    font-size:0.85rem;
+    color:white;
+    opacity:0;
+    transition:opacity 0.5s ease;
+}
+
+#music-bar.visible{opacity:1;}
+
+#toggle-music{
+    background:linear-gradient(90deg,#ff4d6d,#ffd700);
+    border:none;
+    border-radius:50%;
+    width:35px;
+    height:35px;
+    cursor:pointer;
+    font-size:1rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#0f172a;
+    font-weight:bold;
+    flex-shrink:0;
+}
+
+.music-label{
+    white-space:nowrap;
+}
+
+.equalizer{
+    display:flex;
+    gap:3px;
+    align-items:flex-end;
+    height:20px;
+}
+
+.eq-bar{
+    width:4px;
+    background:linear-gradient(to top,#ff4d6d,#ffd700);
+    border-radius:2px;
+    animation:eq 0.8s infinite alternate;
+}
+.eq-bar:nth-child(1){height:8px;animation-delay:0s;}
+.eq-bar:nth-child(2){height:16px;animation-delay:0.2s;}
+.eq-bar:nth-child(3){height:12px;animation-delay:0.4s;}
+.eq-bar:nth-child(4){height:20px;animation-delay:0.1s;}
+.eq-bar:nth-child(5){height:10px;animation-delay:0.3s;}
+
+@keyframes eq{
+    from{transform:scaleY(0.3);}
+    to{transform:scaleY(1);}
+}
+
+.eq-paused .eq-bar{animation-play-state:paused;}
+
+/* ===== MAIN CONTENT ===== */
+#main-content{
+    opacity:0;
+    transition:opacity 0.8s ease;
+}
+
+#main-content.visible{opacity:1;}
+
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+}
+
+.hero h1{
+    font-size:4rem;
+    font-weight:800;
+    text-transform:uppercase;
+    background:linear-gradient(90deg,#ffd700,#ff4d6d,#00e5ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:glow 2s infinite alternate;
+    position:relative;
+    z-index:1;
+}
+
+@keyframes glow{
+    from{filter:drop-shadow(0 0 10px #ff4d6d);}
+    to{filter:drop-shadow(0 0 25px #00e5ff);}
+}
+
+.scroll-text{
+    position:absolute;
+    bottom:30px;
+    animation:updown 1.5s infinite;
+    font-size:1.1rem;
+    z-index:1;
+}
+
+@keyframes updown{50%{transform:translateY(-10px);}}
+
+.balloon{
+    position:fixed;
+    width:70px;
+    height:90px;
+    border-radius:50%;
+    animation:float 8s linear infinite;
+    opacity:0.7;
+    z-index:0;
+    pointer-events:none;
+}
+
+.balloon::after{
+    content:'';
+    position:absolute;
+    width:2px;
+    height:80px;
+    background:rgba(255,255,255,0.6);
+    left:50%;
+    top:90px;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-150px);}
+}
+
+.section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px;
+}
+
+.card{
+    max-width:900px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    opacity:0;
+    transform:translateY(80px);
+    transition:1s;
+}
+
+.card.show{opacity:1;transform:translateY(0);}
+
+.card h2{font-size:2.5rem;margin-bottom:20px;color:#ffd700;}
+.card p{font-size:1.2rem;line-height:1.9;}
+
+.footer{text-align:center;padding:40px;color:#bbb;}
+
+@media(max-width:600px){
+    .hero h1{font-size:2.2rem;}
+    .entry-title{font-size:1.4rem;}
+    .card h2{font-size:1.8rem;}
+    .card p{font-size:1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ENTRY SCREEN -->
+<div id="entry-screen">
+    <div class="music-icon">🎵</div>
+    <div class="entry-title">🎉 Ahmad Abdul Sattar<br>Ka Birthday 🎂</div>
+    <div class="entry-sub">Click karo aur surprise dekho!</div>
+    <button class="enter-btn" onclick="startExperience()">🎊 Open Surprise 🎊</button>
+</div>
+
+<!-- AUDIO ELEMENT - Song file ka path yahan set karo -->
+<audio id="bg-music" loop>
+    <source src="Georgian_Folk___East_Duo_-_Chubina_Trap_Remix_360p_.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC BAR -->
+<div id="music-bar">
+    <button id="toggle-music" onclick="toggleMusic()">⏸</button>
+    <div class="music-label">🎵 Chubina Trap Remix</div>
+    <div class="equalizer" id="equalizer">
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main-content">
+
+    <div class="hero">
+        <h1>🎉 HAPPY BIRTHDAY <br>AHMAD ABDUL SATTAR 🎂</h1>
+        <div class="scroll-text">⬇ Scroll Down For A Surprise ⬇</div>
+    </div>
+
+    <div class="section">
+        <div class="card reveal">
+            <h2>🎊 Special Birthday Wishes 🎊</h2>
+            <p>
+                Dear Ahmad Abdul Sattar,<br><br>
+                Aaj ka din bohat khaas hai kyun ke aaj ek aise shakhs ka birthday hai
+                jo apni mehnat, muskurahat aur achi soch se logon ke dil jeet leta hai. ✨<br><br>
+                Allah Ta'ala aap ki zindagi ko khushiyon, kamyabiyon aur sehat se bhar de.
+                Har naya saal aap ke liye naye mauqay, naye achievements aur behtareen
+                yaadein lekar aaye. 🎂🎁<br><br>
+                May your dreams become reality, your smile never fades,
+                and your future shines brighter than ever before. 🌟<br><br>
+                <b>Happy Birthday Ahmad Abdul Sattar! 🎉❤️</b>
+            </p>
+        </div>
+    </div>
+
+    <div class="footer">Made With ❤️ For Ahmad Abdul Sattar</div>
+
+</div>
+
+<script>
+const audio = document.getElementById('bg-music');
+const entryScreen = document.getElementById('entry-screen');
+const mainContent = document.getElementById('main-content');
+const musicBar = document.getElementById('music-bar');
+const toggleBtn = document.getElementById('toggle-music');
+const equalizer = document.getElementById('equalizer');
+let isPlaying = false;
+
+function startExperience() {
+    // Hide entry screen
+    entryScreen.classList.add('hidden');
+
+    // Show main content
+    mainContent.classList.add('visible');
+
+    // Play music
+    audio.volume = 0.7;
+    audio.play().then(() => {
+        isPlaying = true;
+        musicBar.classList.add('visible');
+        toggleBtn.textContent = '⏸';
+    }).catch(err => {
+        console.log('Audio play failed:', err);
+        musicBar.classList.add('visible');
+    });
+
+    // Start balloons
+    createBalloons();
+}
+
+function toggleMusic() {
+    if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        toggleBtn.textContent = '▶';
+        equalizer.classList.add('eq-paused');
+    } else {
+        audio.play();
+        isPlaying = true;
+        toggleBtn.textContent = '⏸';
+        equalizer.classList.remove('eq-paused');
+    }
+}
+
+function createBalloons() {
+    const colors = ['#ff4d6d','#ffd700','#00e5ff','#7c4dff','#00ff95'];
+    for (let i = 0; i < 25; i++) {
+        let balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+        balloon.style.left = Math.random() * 100 + '%';
+        balloon.style.animationDuration = (6 + Math.random() * 8) + 's';
+        balloon.style.animationDelay = Math.random() * 5 + 's';
+        document.body.appendChild(balloon);
+    }
+}
+
+// Scroll animation for cards
+const reveals = document.querySelectorAll('.reveal');
+window.addEventListener('scroll', () => {
+    reveals.forEach(box => {
+        const top = box.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+            box.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
